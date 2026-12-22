@@ -1,0 +1,15 @@
+{
+  "name": "gudang-pildacil2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gudang Pidato Islami Anak — 500 naskah pidato anak Islami (Android + Cloudflare Workers Static Assets)",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-web.mjs",
+    "deploy": "npx wrangler deploy",
+    "preview": "node scripts/build-web.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

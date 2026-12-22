@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F5C46" />
+  <meta name="description" content="Gudang 500 Pidato Islami Anak lengkap mulai Alhamdulillahi rabbil 'alamin wa bihi nasta'in, sambutan ustaz &amp; hadirin, dalil pilihan, pantun penutup, dan siap cetak." />
+  <title>Gudang Pidato Islami Anak</title>
+  <link rel="icon" type="image/jpeg" href="/assets/icon.jpg" />
+  <link rel="apple-touch-icon" href="/assets/icon.jpg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-backdrop" aria-hidden="true"></div>
+  <div class="app-veil" aria-hidden="true"></div>
+
+  <div class="app-shell" id="appShell">
+    <!-- Left Navigation Rail (Tablet & PC >= 600px) -->
+    <nav class="nav-rail no-print" aria-label="Navigasi utama">
+      <button type="button" class="nav-item active" data-tab="home" aria-current="page">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 3L4 9v12h5v-7h6v7h5V9z"/></svg>
+        </span>
+        <span class="nav-label">Beranda</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="sambutan">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.33 0-7 1.67-7 5v2h14v-2c0-3.33-3.67-5-7-5zm7.76-5.21-1.35 1.35a3.5 3.5 0 0 1 0 4.95l1.35 1.35a5.4 5.4 0 0 0 0-7.65zm2.47-2.47-1.34 1.34a7 7 0 0 1 0 9.9l1.34 1.34a8.9 8.9 0 0 0 0-12.58z"/></svg>
+        </span>
+        <span class="nav-label">Sambutan</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="favorites">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2z"/></svg>
+        </span>
+        <span class="nav-label">Favorit</span>
+      </button>
+    </nav>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <!-- HOME / FAVORITES LIST + SPLIT DETAIL -->
+      <section class="workspace active" id="catalogWorkspace">
+        <div class="list-pane no-print" id="listPane">
+          <!-- Home Header -->
+          <div id="homeHeader">
+            <header class="cartoon-hero">
+              <div class="cartoon-hero-bg" aria-hidden="true"></div>
+              <div class="cartoon-hero-scrim" aria-hidden="true"></div>
+              <div class="cartoon-hero-content">
+                <div class="hero-pill">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h13v-2H6V4h13v16h2V4a2 2 0 0 0-2-2zm-3 5H8v2h8V7zm0 4H8v2h8v-2zm-3 4H8v2h5v-2z"/></svg>
+                  <span id="heroTotalBadge">500 NASKAH LENGKAP</span>
+                </div>
+                <h1 class="hero-title">Gudang 500 Pidato Islami Anak</h1>
+                <p class="hero-subtitle">Lengkap mulai Alhamdulillahi rabbil 'alamin wa bihi nasta'in, sambutan ustaz &amp; hadirin, dalil pilihan, serta siap cetak.</p>
+                <div class="hero-stats">
+                  <span class="stat-chip" id="statPracticed">0 Terlatih</span>
+                  <span class="stat-chip" id="statFavorites">0 Favorit</span>
+                  <button type="button" class="stat-chip resume-chip hidden" id="resumeBtn">▶ Lanjut #1</button>
+                </div>
+              </div>
+            </header>
+
+            <div class="controls-block">
+              <div class="search-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input type="search" id="searchInput" class="search-input" placeholder="Cari judul, nomor, topik, atau dalil…" autocomplete="off" />
+                <button type="button" id="clearSearchBtn" class="icon-btn hidden" aria-label="Hapus pencarian">✕</button>
+              </div>
+
+              <div class="chip-row" id="categoryChips" role="group" aria-label="Filter kategori"></div>
+              <div class="chip-row" id="levelChips" role="group" aria-label="Filter tingkat"></div>
+
+              <div class="list-header-row">
+                <span class="list-header-title">Daftar Pidato</span>
+                <span class="list-header-count" id="listCount">Memuat…</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Favorites Header -->
+          <div id="favoritesHeader" class="hidden">
+            <header class="cartoon-topbar rounded-bottom">
+              <div class="cartoon-topbar-bg" aria-hidden="true"></div>
+              <div class="cartoon-topbar-scrim" aria-hidden="true"></div>
+              <div class="cartoon-topbar-content">
+                <div class="topbar-text">
+                  <div class="topbar-title">Favorit &amp; Progres Latihan</div>
+                  <div class="topbar-subtitle" id="favTopSubtitle">Kelola naskah pilihan &amp; pantau hafalan (500 pidato)</div>
+                </div>
+              </div>
+            </header>
+
+            <div class="controls-block">
+              <div class="card progress-card">
+                <div class="progress-row">
+                  <span class="progress-title">Progres Latihan Pidato</span>
+                  <span class="progress-num" id="progressNum">0 / 500</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="progressFill" style="width:0%"></div>
+                </div>
+                <p class="progress-hint">Tandai pidato yang sudah dihafal atau dipraktikkan agar anak semakin semangat.</p>
+              </div>
+
+              <div class="segmented-row" role="tablist">
+                <button type="button" class="seg-btn active" id="segFavBtn" role="tab" aria-selected="true">Favorit (0)</button>
+                <button type="button" class="seg-btn" id="segPracBtn" role="tab" aria-selected="false">Terlatih (0)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Speech List (Thin Title Cards) -->
+          <div class="speech-list" id="speechList" aria-live="polite">
+            <div class="loading-box" id="loadingBox">
+              <div class="spinner" aria-hidden="true"></div>
+              <p>Memuat 500 pidato anak Islami…</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detail Pane (Right side on PC >= 840px, full screen on mobile/tablet when opened) -->
+        <div class="detail-pane" id="detailPane">
+          <header class="cartoon-topbar no-print" id="detailTopbar">
+            <div class="cartoon-topbar-bg" aria-hidden="true"></div>
+            <div class="cartoon-topbar-scrim" aria-hidden="true"></div>
+            <div class="cartoon-topbar-content">
+              <button type="button" class="topbar-icon-btn back-only-narrow" id="detailBackBtn" aria-label="Kembali ke daftar">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <div class="topbar-text">
+                <div class="topbar-title" id="detailTopTitle">Pidato #1</div>
+                <div class="topbar-subtitle" id="detailTopSubtitle">Kategori • Tingkat</div>
+              </div>
+              <div class="topbar-actions">
+                <button type="button" class="topbar-icon-btn" id="toggleTimerBtn" aria-label="Timer latihan pidato" title="Timer latihan">
+                  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
+                </button>
+                <button type="button" class="topbar-icon-btn" id="readerSettingsBtn" aria-label="Pengaturan tampilan teks" title="Pengaturan teks">
+                  <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z"/></svg>
+                </button>
+                <button type="button" class="topbar-icon-btn" id="detailFavBtn" aria-label="Tambah ke favorit" title="Favorit">
+                  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <div class="detail-scroll" id="detailScroll">
+            <div class="detail-inner" id="detailContent">
+              <div class="empty-detail">
+                <p>Pilih salah satu judul pidato dari daftar untuk mulai membaca.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-Column Bottom Action Bar: 1. Print, 2. Bagikan, 3. Salin -->
+          <footer class="action-bar no-print" aria-label="Aksi pidato">
+            <div class="action-bar-inner">
+              <button type="button" class="action-col" id="actionPrintBtn">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M19 8H5a3 3 0 0 0-3 3v6h4v4h12v-4h4v-6a3 3 0 0 0-3-3zm-3 11H8v-5h8v5zm3-7a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm-1-9H6v4h12V3z"/></svg>
+                <span>1. Print</span>
+              </button>
+              <button type="button" class="action-col" id="actionShareBtn">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7a3.27 3.27 0 0 0 0-1.39l7.05-4.11a3 3 0 1 0-.96-2.2c0 .24.04.47.09.7L8.04 9.81a3 3 0 1 0 0 4.38l7.12 4.16c-.05.21-.08.43-.08.65a2.92 2.92 0 1 0 2.92-2.92z"/></svg>
+                <span>2. Bagikan</span>
+              </button>
+              <button type="button" class="action-col primary" id="actionCopyBtn">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+                <span>3. Salin</span>
+              </button>
+            </div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- SAMBUTAN EDITOR VIEW -->
+      <section class="workspace no-print" id="sambutanWorkspace">
+        <header class="cartoon-topbar rounded-bottom">
+          <div class="cartoon-topbar-bg" aria-hidden="true"></div>
+          <div class="cartoon-topbar-scrim" aria-hidden="true"></div>
+          <div class="cartoon-topbar-content">
+            <div class="topbar-text">
+              <div class="topbar-title">Pembukaan &amp; Sambutan Hadirin</div>
+              <div class="topbar-subtitle">Otomatis diterapkan ke seluruh 500 naskah pidato</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="sambutan-scroll">
+          <div class="sambutan-grid">
+            <div class="sambutan-col">
+              <div class="card section-pad">
+                <h2 class="card-heading">1. Gaya Pembukaan (Muqaddimah)</h2>
+                <div class="style-choices" id="muqaddimahChoices"></div>
+              </div>
+
+              <div class="card section-pad">
+                <h2 class="card-heading">2. Nama Tokoh &amp; Hadirin</h2>
+                <label class="field-label">
+                  <span>Nama Al-Mukarrom Kiai / Ustaz</span>
+                  <input type="text" id="kiaiInput" class="text-input" placeholder="Bapak Kiai Fulan" />
+                </label>
+                <label class="field-label">
+                  <span>Nama Anak / Pembicara (Opsional)</span>
+                  <input type="text" id="speakerInput" class="text-input" placeholder="Contoh: Siti Zahra" />
+                </label>
+                <label class="field-label">
+                  <span>Nama Acara (Opsional)</span>
+                  <input type="text" id="eventInput" class="text-input" placeholder="Contoh: Pengajian Anak Sholeh" />
+                </label>
+
+                <hr class="divider" />
+                <div class="sub-heading">Kelompok Hadirin yang Disapa:</div>
+
+                <label class="switch-row">
+                  <span>Al-Mukarrom Kiai / Ustaz &amp; Para Ulama</span>
+                  <input type="checkbox" id="chkUstaz" />
+                </label>
+                <label class="switch-row">
+                  <span>Dewan Juri, Kepala Sekolah &amp; Bapak/Ibu Guru</span>
+                  <input type="checkbox" id="chkJuri" />
+                </label>
+                <label class="switch-row">
+                  <span>Bapak-bapak, Ibu-ibu &amp; Hadirin</span>
+                  <input type="checkbox" id="chkHadirin" />
+                </label>
+                <label class="switch-row">
+                  <span>Teman-teman &amp; Adik-adik Seperjuangan</span>
+                  <input type="checkbox" id="chkTeman" />
+                </label>
+
+                <div class="btn-row">
+                  <button type="button" class="btn-outline" id="resetSambutanBtn">Reset</button>
+                  <button type="button" class="btn-primary" id="saveSambutanBtn">Simpan</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sambutan-col">
+              <div class="card section-pad preview-card">
+                <div class="section-badge">PRATINJAU PEMBUKAAN &amp; SAMBUTAN</div>
+                <div id="sambutanPreview"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (Mobile < 600px) -->
+    <nav class="bottom-nav no-print" aria-label="Navigasi bawah">
+      <button type="button" class="nav-item active" data-tab="home">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 3L4 9v12h5v-7h6v7h5V9z"/></svg>
+        </span>
+        <span class="nav-label">Beranda</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="sambutan">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.33 0-7 1.67-7 5v2h14v-2c0-3.33-3.67-5-7-5zm7.76-5.21-1.35 1.35a3.5 3.5 0 0 1 0 4.95l1.35 1.35a5.4 5.4 0 0 0 0-7.65zm2.47-2.47-1.34 1.34a7 7 0 0 1 0 9.9l1.34 1.34a8.9 8.9 0 0 0 0-12.58z"/></svg>
+        </span>
+        <span class="nav-label">Sambutan</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="favorites">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2z"/></svg>
+        </span>
+        <span class="nav-label">Favorit</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Reader Settings Modal -->
+  <div class="modal-backdrop hidden no-print" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="settingsModalTitle">Pengaturan Tampilan Naskah</h2>
+        <button type="button" class="icon-btn" id="closeSettingsBtn" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="range-label">
+          <div class="progress-row">
+            <span>Ukuran Huruf</span>
+            <strong id="fontSizeValue">17 px</strong>
+          </div>
+          <input type="range" id="fontSizeRange" min="14" max="24" step="1" value="17" />
+        </label>
+        <label class="switch-row">
+          <span>Tampilkan Tulisan Arab</span>
+          <input type="checkbox" id="chkShowArabic" checked />
+        </label>
+        <label class="switch-row">
+          <span>Tampilkan Petunjuk Ekspresi Panggung</span>
+          <input type="checkbox" id="chkShowCues" checked />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast hidden no-print" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

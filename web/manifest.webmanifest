@@ -1,0 +1,17 @@
+{
+  "name": "Gudang Pidato Islami Anak",
+  "short_name": "Pidato Anak",
+  "description": "500 naskah pidato anak Islami lengkap dengan pembukaan, sambutan ustaz & hadirin, dalil, pantun, dan siap cetak.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF6EE",
+  "theme_color": "#0F5C46",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/assets/icon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
