@@ -1,0 +1,6 @@
+{
+  "name": "Gudang Pidato Islami Anak",
+  "description": "Gudang 500 teks pidato anak Islami lengkap dengan pembukaan muqaddimah, sambutan ustaz dan hadirin yang dapat disesuaikan, dalil, fitur cetak/bagikan/salin, serta tampilan responsif untuk HP dan layar PC.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

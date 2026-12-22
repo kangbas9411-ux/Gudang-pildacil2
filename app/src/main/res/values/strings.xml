@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Gudang Pidato Islami Anak</string>
+    <string name="nav_beranda">Beranda</string>
+    <string name="nav_sambutan">Sambutan</string>
+    <string name="nav_favorit">Favorit</string>
+    <string name="search_hint">Cari judul, nomor, topik, atau dalil…</string>
+    <string name="category_all">Semua (500)</string>
+    <string name="hero_title">Gudang 500 Pidato Islami Anak</string>
+    <string name="hero_subtitle">Lengkap mulai Alhamdulillahi rabbil \'alamin wa bihi nasta\'in, sambutan ustaz &amp; hadirin, dalil pilihan, serta siap cetak.</string>
+    <string name="customize_sambutan">Sesuaikan Sambutan</string>
+    <string name="copy_speech">Salin Naskah</string>
+    <string name="share_speech">Bagikan</string>
+    <string name="practice_timer">Latihan</string>
+</resources>
